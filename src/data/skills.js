@@ -8,6 +8,9 @@ export const skillCategories = [
       { name: 'Angular', icon: 'SiAngular', color: '#DD0031' },
       { name: 'React.js', icon: 'SiReact', color: '#61DAFB' },
       { name: 'Flutter', icon: 'SiFlutter', color: '#02569B' },
+      { name: 'Tailwind CSS', icon: 'SiTailwindcss', color: '#06B6D4' },
+      { name: 'Framer Motion', icon: 'SiFramer', color: '#0055FF' },
+      { name: 'Vite', icon: 'SiVite', color: '#646CFF' },
       { name: 'HTML', icon: 'SiHtml5', color: '#E34F26' },
       { name: 'CSS', icon: 'SiCss', color: '#1572B6' },
       { name: 'SCSS', icon: 'SiSass', color: '#CC6699' },
@@ -58,8 +61,8 @@ export const skillCategories = [
   },
   {
     id: 'cloud-bigdata',
-    categoryName: 'Cloud, Big Data & Robotics / Physics',
-    description: 'Scalable cloud infrastructure, ETL pipelines & cutting-edge platforms',
+    categoryName: 'Cloud, Deployment & Big Data',
+    description: 'Scalable cloud infrastructure, hosting platforms & ETL pipelines',
     accent: 'rose',
     skills: [
       { name: 'AWS S3', icon: 'FaAws', color: '#569A31' },
@@ -67,9 +70,10 @@ export const skillCategories = [
       { name: 'AWS Kinesis', icon: 'FaAws', color: '#FF9900' },
       { name: 'AWS Glue', icon: 'FaAws', color: '#FF9900' },
       { name: 'AWS DynamoDB', icon: 'FaAws', color: '#4053D6' },
+      { name: 'Vercel', icon: 'SiVercel', color: '#64748B' },
+      { name: 'Firebase', icon: 'SiFirebase', color: '#FFCA28' },
       { name: 'Apache Spark', icon: 'SiApachespark', color: '#E25A1C' },
-      { name: 'Databricks', icon: 'SiDatabricks', color: '#FF3621' },
-      { name: 'Antigravity', icon: 'SiGooglecloud', color: '#4285F4' }
+      { name: 'Databricks', icon: 'SiDatabricks', color: '#FF3621' }
     ]
   },
   {
@@ -78,6 +82,7 @@ export const skillCategories = [
     description: 'Version control, collaborative UI design, and agile execution',
     accent: 'lavender',
     skills: [
+      { name: 'Git', icon: 'SiGit', color: '#F05032' },
       { name: 'GitHub', icon: 'SiGithub', color: '#24292E' },
       { name: 'InVision', icon: 'FaInvision', color: '#FF3366' },
       { name: 'Agile Methodology', icon: 'SiJira', color: '#0052CC' }
@@ -86,9 +91,10 @@ export const skillCategories = [
   {
     id: 'ai-collaborators',
     categoryName: 'AI Collaborators',
-    description: 'Next-generation foundation models for accelerated delivery',
+    description: 'Agentic development environments & foundation models for accelerated delivery',
     accent: 'sky',
     skills: [
+      { name: 'Google Antigravity', icon: 'SiGooglecloud', color: '#4285F4' },
       { name: 'Gemini', icon: 'SiGooglegemini', color: '#8E75FF' },
       { name: 'ChatGPT', icon: 'RiOpenaiFill', color: '#10A37F' }
     ]
@@ -99,6 +105,7 @@ export const skillCategories = [
     description: 'AI-augmented engineering workflows & prompt architectural patterns',
     accent: 'mint',
     skills: [
+      { name: 'Agentic Software Development', icon: 'Bot', color: '#0284C7' },
       { name: 'AI-Assisted Rapid Prototyping', icon: 'Zap', color: '#059669' },
       { name: 'Prompt Engineering for Code Generation', icon: 'Terminal', color: '#6366F1' },
       { name: 'AI-Driven Debugging & Code Optimization', icon: 'Bug', color: '#D97706' },

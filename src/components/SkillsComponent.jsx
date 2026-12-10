@@ -1,20 +1,22 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Sparkles, 
-  Layers, 
-  Terminal, 
-  Zap, 
-  Cpu, 
-  Bug, 
+import {
+  Sparkles,
+  Layers,
+  Terminal,
+  Zap,
+  Cpu,
+  Bug,
   CheckCircle2,
-  Database,
-  Code
+  Bot
 } from 'lucide-react';
 import { 
   SiAngular, 
   SiReact, 
-  SiFlutter, 
+  SiFlutter,
+  SiTailwindcss,
+  SiFramer,
+  SiVite,
   SiHtml5, 
   SiCss, 
   SiSass, 
@@ -35,7 +37,10 @@ import {
   SiPython,
   SiApachespark,
   SiDatabricks,
+  SiVercel,
+  SiFirebase,
   SiGooglecloud,
+  SiGit,
   SiGithub,
   SiJira,
   SiGooglegemini
@@ -50,6 +55,9 @@ const iconMap = {
   SiAngular,
   SiReact,
   SiFlutter,
+  SiTailwindcss,
+  SiFramer,
+  SiVite,
   SiHtml5,
   SiCss,
   SiSass,
@@ -70,7 +78,10 @@ const iconMap = {
   SiPython,
   SiApachespark,
   SiDatabricks,
+  SiVercel,
+  SiFirebase,
   SiGooglecloud,
+  SiGit,
   SiGithub,
   SiJira,
   SiGooglegemini,
@@ -83,7 +94,8 @@ const iconMap = {
   Layers,
   Cpu,
   Sparkles,
-  CheckCircle2
+  CheckCircle2,
+  Bot
 };
 
 export default function SkillsComponent() {
@@ -139,7 +151,7 @@ export default function SkillsComponent() {
     }
     // Graceful fallback for logos without dedicated icons
     return (
-      <div 
+      <div
         className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-xs"
         style={{ backgroundColor: color || '#7C3AED' }}
       >
@@ -152,7 +164,7 @@ export default function SkillsComponent() {
     <section id="skills" className="py-20 md:py-28 relative">
       <SectionEmptySpaceOrigami variant={2} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
