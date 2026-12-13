@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Sun, Moon, Menu, X, Sparkles } from 'lucide-react';
+import { Sun, Moon, Menu, X, Sparkles, Share2, Check } from 'lucide-react';
 import logoImg from '../assets/logo.png';
 
 const navItems = [
@@ -17,8 +17,30 @@ export default function HeaderComponent({ darkMode, toggleTheme }) {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sharedCopied, setSharedCopied] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
+
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: 'Sanmati Mohan Kumar | Portfolio',
+          text: 'Check out Sanmati Mohan Kumar’s Developer Portfolio',
+          url: shareUrl,
+        });
+        return;
+      }
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        setSharedCopied(true);
+        setTimeout(() => setSharedCopied(false), 2000);
+      }
+    } catch {
+      // User cancelled share sheet or clipboard unavailable
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,6 +94,8 @@ export default function HeaderComponent({ darkMode, toggleTheme }) {
               <img
                 src={logoImg}
                 alt="Sanmati Mohan Kumar Logo"
+                width="40"
+                height="40"
                 className="w-10 h-10 rounded-2xl shadow-sm object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="hidden sm:block">
@@ -122,8 +146,29 @@ export default function HeaderComponent({ darkMode, toggleTheme }) {
             })}
           </nav>
 
-          {/* Right Controls: Theme Switcher & Mobile Menu Button */}
+          {/* Right Controls: Share, Theme Switcher & Mobile Menu Button */}
           <div className="flex items-center space-x-2.5">
+            {/* Share Website Link Button */}
+            <button
+              type="button"
+              onClick={handleShare}
+              aria-label="Share portfolio link"
+              title="Share portfolio link"
+              className="inline-flex items-center space-x-1.5 px-3 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 border border-white/70 dark:border-slate-800 hover:scale-105 active:scale-95 transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-purple-400 text-xs font-bold"
+            >
+              {sharedCopied ? (
+                <>
+                  <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <span className="hidden sm:inline text-emerald-700 dark:text-emerald-300">Copied!</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-4 h-4 text-[#4c1d95] dark:text-[#DDD6FE]" />
+                  <span className="hidden sm:inline">Share</span>
+                </>
+              )}
+            </button>
+
             {/* Theme Switcher Button */}
             <button
               onClick={toggleTheme}

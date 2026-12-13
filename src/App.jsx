@@ -1,14 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import HeaderComponent from './components/HeaderComponent';
 import HeroComponent from './components/HeroComponent';
-import AboutComponent from './components/AboutComponent';
-import ProjectsComponent from './components/ProjectsComponent';
-import SkillsComponent from './components/SkillsComponent';
-import ExperienceComponent from './components/ExperienceComponent';
-import AcademicsComponent from './components/AcademicsComponent';
-import ContactComponent from './components/ContactComponent';
-import FooterComponent from './components/FooterComponent';
-import GoToTopButton from './components/GoToTopButton';
+import PageLoader from './components/PageLoader';
+
+const AboutComponent = lazy(() => import('./components/AboutComponent'));
+const ProjectsComponent = lazy(() => import('./components/ProjectsComponent'));
+const SkillsComponent = lazy(() => import('./components/SkillsComponent'));
+const ExperienceComponent = lazy(() => import('./components/ExperienceComponent'));
+const AcademicsComponent = lazy(() => import('./components/AcademicsComponent'));
+const ContactComponent = lazy(() => import('./components/ContactComponent'));
+const FooterComponent = lazy(() => import('./components/FooterComponent'));
+const GoToTopButton = lazy(() => import('./components/GoToTopButton'));
+
+function SectionLoader() {
+  return (
+    <div role="status" aria-label="Loading section" className="py-12 flex items-center justify-center">
+      <div className="w-8 h-8 rounded-full border-[3px] border-purple-300/40 dark:border-sky-400/20 border-t-[#7C3AED] dark:border-t-[#DDD6FE] animate-spin" />
+    </div>
+  );
+}
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(() => {
@@ -16,6 +26,12 @@ export default function App() {
     if (saved) return saved === 'dark';
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 3000);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -34,6 +50,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#e7e6fc] dark:bg-[#0a1636] text-[#1e212d] dark:text-[#f1f5f9] transition-colors duration-300 relative overflow-x-clip selection:bg-[#DDD6FE] selection:text-[#4c1d95] dark:selection:bg-[#4c1d95] dark:selection:text-[#DDD6FE]">
+      <PageLoader isLoading={isLoading} />
       
       {/* Global Colorful Pastel / Dark-Blue Ambient Backdrop */}
       <div
@@ -48,32 +65,36 @@ export default function App() {
       {/* Main Layout Container */}
       <main className="w-full relative z-10">
         {/* 2. HeroComponent */}
-        <HeroComponent darkMode={darkMode} />
+        <HeroComponent darkMode={darkMode} isReady={!isLoading} />
 
-        {/* 3. AboutComponent */}
-        <AboutComponent />
+        <Suspense fallback={<SectionLoader />}>
+          {/* 3. AboutComponent */}
+          <AboutComponent />
 
-        {/* 4. ProjectsComponent */}
-        <ProjectsComponent darkMode={darkMode} />
+          {/* 4. ProjectsComponent */}
+          <ProjectsComponent darkMode={darkMode} />
 
-        {/* 5. SkillsComponent */}
-        <SkillsComponent />
+          {/* 5. SkillsComponent */}
+          <SkillsComponent />
 
-        {/* 6. ExperienceComponent */}
-        <ExperienceComponent />
+          {/* 6. ExperienceComponent */}
+          <ExperienceComponent />
 
-        {/* 7. AcademicsComponent */}
-        <AcademicsComponent />
+          {/* 7. AcademicsComponent */}
+          <AcademicsComponent />
 
-        {/* 8. ContactComponent */}
-        <ContactComponent />
+          {/* 8. ContactComponent */}
+          <ContactComponent />
+        </Suspense>
       </main>
 
-      {/* 9. FooterComponent */}
-      <FooterComponent />
+      <Suspense fallback={null}>
+        {/* 9. FooterComponent */}
+        <FooterComponent />
 
-      {/* Floating Go-To-Top Button */}
-      <GoToTopButton />
+        {/* Floating Go-To-Top Button */}
+        <GoToTopButton />
+      </Suspense>
 
     </div>
   );

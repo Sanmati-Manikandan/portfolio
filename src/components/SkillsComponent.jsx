@@ -10,19 +10,19 @@ import {
   CheckCircle2,
   Bot
 } from 'lucide-react';
-import { 
-  SiAngular, 
-  SiReact, 
+import {
+  SiAngular,
+  SiReact,
   SiFlutter,
   SiTailwindcss,
   SiFramer,
   SiVite,
-  SiHtml5, 
-  SiCss, 
-  SiSass, 
-  SiTypescript, 
-  SiJavascript, 
-  SiJquery, 
+  SiHtml5,
+  SiCss,
+  SiSass,
+  SiTypescript,
+  SiJavascript,
+  SiJquery,
   SiMaterialdesign,
   SiPostgresql,
   SiSelenium,

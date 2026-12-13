@@ -21,3 +21,12 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# SDLC Documentation
+SDLC Documents/
+
+# Test Output
+test-results/
+
+# Local Generated Reports
+Sanmati_*_Report.pdf

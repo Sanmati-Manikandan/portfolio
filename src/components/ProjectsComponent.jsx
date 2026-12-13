@@ -9,6 +9,16 @@ import SectionEmptySpaceOrigami from './OrigamiBackground';
 export default function ProjectsComponent({ darkMode = false }) {
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('All');
+
+  const filters = ['All', 'Angular', 'React', 'Flutter'];
+  const filteredProjects =
+    activeFilter === 'All'
+      ? featuredProjects
+      : featuredProjects.filter((p) => {
+          const stack = p.techStack.join(' ').toLowerCase();
+          return stack.includes(activeFilter.toLowerCase()) || p.iconType === activeFilter.toLowerCase();
+        });
 
   const openCaseStudy = (proj) => {
     setSelectedProject(proj);
@@ -101,9 +111,32 @@ export default function ProjectsComponent({ darkMode = false }) {
           />
         </motion.div>
 
-        {/* 9 Project Cards Responsive Grid (Desktop: 3, Tablet: 2, Mobile: 1) */}
+        {/* Filter Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10" role="tablist" aria-label="Filter featured projects">
+          {filters.map((filter) => {
+            const isActive = activeFilter === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveFilter(filter)}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border ${
+                  isActive
+                    ? 'bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] text-white border-transparent shadow-soft'
+                    : 'bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 border-purple-200/80 dark:border-slate-700 hover:bg-[#DDD6FE]/40 dark:hover:bg-slate-800'
+                }`}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Project Cards Responsive Grid (Desktop: 3, Tablet: 2, Mobile: 1) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-20">
-          {featuredProjects.map((project, idx) => (
+          {filteredProjects.map((project, idx) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 26 }}
@@ -143,6 +176,8 @@ export default function ProjectsComponent({ darkMode = false }) {
                   <img
                     src={darkMode && project.previewImageDark ? project.previewImageDark : project.previewImage}
                     alt={`${project.title} preview`}
+                    width="640"
+                    height="360"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
@@ -181,7 +216,9 @@ export default function ProjectsComponent({ darkMode = false }) {
                     </a>
                   ) : project.isPublicSelf ? (
                     <a
-                      href="#home"
+                      href={project.demoUrl || '#home'}
+                      target={project.demoUrl ? '_blank' : undefined}
+                      rel={project.demoUrl ? 'noopener noreferrer' : undefined}
                       className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] dark:from-indigo-600/85 dark:to-purple-600/85 text-white text-xs font-bold shadow-xs hover:shadow-sm transition-all"
                     >
                       <span>Live Site</span>
@@ -261,6 +298,8 @@ export default function ProjectsComponent({ darkMode = false }) {
                     <img
                       src={darkMode && project.previewImageDark ? project.previewImageDark : project.previewImage}
                       alt={`${project.title} preview`}
+                      width="640"
+                      height="360"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />

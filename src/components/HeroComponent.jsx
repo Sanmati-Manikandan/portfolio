@@ -17,13 +17,13 @@ import {
   TeamPlayerSlide
 } from './AnimatedSlides';
 
-function AnimatedSlideFrame({ id, badgeText, badgeColors, isActive, children }) {
+function AnimatedSlideFrame({ id, badgeText, badgeColors, isActive, isReady = true, children }) {
   return (
     <div className="relative w-full h-full overflow-hidden select-none">
       {children}
 
       {/* Luminous shimmer sweep when slide is active */}
-      {isActive && (
+      {isReady && isActive && (
         <motion.div
           initial={{ x: '-120%', opacity: 0 }}
           animate={{ x: '160%', opacity: [0, 0.25, 0] }}
@@ -47,7 +47,7 @@ function AnimatedSlideFrame({ id, badgeText, badgeColors, isActive, children }) 
       </motion.div>
 
       {/* Smooth 5s slide progress indicator */}
-      {isActive && (
+      {isReady && isActive && (
         <motion.div
           key={`progress-${id}`}
           initial={{ scaleX: 0 }}
@@ -192,14 +192,15 @@ const slidesData = [
     title: 'Designer',
     caption: 'UI/UX Design & Glassmorphic Systems',
     previewGradient: 'from-[#eef2ff] to-[#e0f2fe] dark:from-[#0b1e4a] dark:to-[#1e3a8a]',
-    renderVisual: ({ darkMode, isActive }) => (
+    renderVisual: ({ darkMode, isActive, isReady }) => (
       <AnimatedSlideFrame
         id="designer"
         badgeText="01 • Designer"
         badgeColors="bg-white/80 dark:bg-[#0f2557]/85 text-purple-800 dark:text-purple-200 border-purple-200/70 dark:border-purple-400/30"
         isActive={isActive}
+        isReady={isReady}
       >
-        <DesignerSlide darkMode={darkMode} isActive={isActive} />
+        <DesignerSlide darkMode={darkMode} isActive={isActive && isReady} />
       </AnimatedSlideFrame>
     )
   },
@@ -208,14 +209,15 @@ const slidesData = [
     title: 'Developer',
     caption: 'Full-Stack Engineering & API Architecture',
     previewGradient: 'from-[#eff6ff] to-[#ecfeff] dark:from-[#091b42] dark:to-[#122c68]',
-    renderVisual: ({ darkMode, isActive }) => (
+    renderVisual: ({ darkMode, isActive, isReady }) => (
       <AnimatedSlideFrame
         id="developer"
         badgeText="02 • Developer"
         badgeColors="bg-white/80 dark:bg-[#0f2557]/85 text-blue-800 dark:text-sky-200 border-sky-200/70 dark:border-sky-400/30"
         isActive={isActive}
+        isReady={isReady}
       >
-        <DeveloperSlide darkMode={darkMode} isActive={isActive} />
+        <DeveloperSlide darkMode={darkMode} isActive={isActive && isReady} />
       </AnimatedSlideFrame>
     )
   },
@@ -224,16 +226,17 @@ const slidesData = [
     title: 'Core Principle',
     caption: 'Core Engineering Philosophy',
     previewGradient: 'from-[#e0f2fe] to-[#ede9fe] dark:from-[#0a1c47] dark:to-[#172e6e]',
-    renderVisual: ({ typewriterText, cursorVisible, isActive, darkMode }) => (
+    renderVisual: ({ typewriterText, cursorVisible, isActive, isReady, darkMode }) => (
       <AnimatedSlideFrame
         id="quote-slide"
         badgeText="03 • Core Principle"
         badgeColors="bg-white/80 dark:bg-[#0f2557]/85 text-indigo-800 dark:text-cyan-200 border-indigo-200/70 dark:border-cyan-400/30"
         isActive={isActive}
+        isReady={isReady}
       >
         <CorePrincipleSlide
           darkMode={darkMode}
-          isActive={isActive}
+          isActive={isActive && isReady}
           typewriterText={typewriterText}
           cursorVisible={cursorVisible}
         />
@@ -245,14 +248,15 @@ const slidesData = [
     title: 'Coder',
     caption: 'Clean Architecture & Algorithmic Precision',
     previewGradient: 'from-[#ecfdf5] to-[#f0fdfa] dark:from-[#091f44] dark:to-[#0f3057]',
-    renderVisual: ({ darkMode, isActive }) => (
+    renderVisual: ({ darkMode, isActive, isReady }) => (
       <AnimatedSlideFrame
         id="coder"
         badgeText="04 • Coder"
         badgeColors="bg-white/80 dark:bg-[#0f2557]/85 text-emerald-800 dark:text-emerald-200 border-emerald-200/70 dark:border-emerald-400/30"
         isActive={isActive}
+        isReady={isReady}
       >
-        <CoderSlide darkMode={darkMode} isActive={isActive} />
+        <CoderSlide darkMode={darkMode} isActive={isActive && isReady} />
       </AnimatedSlideFrame>
     )
   },
@@ -261,20 +265,21 @@ const slidesData = [
     title: 'Team Player',
     caption: 'Agile Collaboration & Mentorship',
     previewGradient: 'from-[#fff7ed] to-[#f0f9ff] dark:from-[#0c1f4e] dark:to-[#172e6e]',
-    renderVisual: ({ darkMode, isActive }) => (
+    renderVisual: ({ darkMode, isActive, isReady }) => (
       <AnimatedSlideFrame
         id="team-player"
         badgeText="05 • Team Player"
         badgeColors="bg-white/80 dark:bg-[#0f2557]/85 text-amber-800 dark:text-sky-200 border-amber-200/70 dark:border-sky-400/30"
         isActive={isActive}
+        isReady={isReady}
       >
-        <TeamPlayerSlide darkMode={darkMode} isActive={isActive} />
+        <TeamPlayerSlide darkMode={darkMode} isActive={isActive && isReady} />
       </AnimatedSlideFrame>
     )
   }
 ];
 
-export default function HeroComponent({ darkMode = false }) {
+export default function HeroComponent({ darkMode = false, isReady = true }) {
   // Start directly from third slide on initial page load (index 2)
   const [currentSlide, setCurrentSlide] = useState(2);
   const [isPaused, setIsPaused] = useState(false);
@@ -284,9 +289,9 @@ export default function HeroComponent({ darkMode = false }) {
   const fullQuote = "There's no use case that can't be solved through code";
   const timerRef = useRef(null);
 
-  // Auto slide loop every 5 seconds
+  // Auto slide loop every 5 seconds (starts only after loader stops)
   useEffect(() => {
-    if (isPaused) return;
+    if (!isReady || isPaused) return;
 
     timerRef.current = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slidesData.length);
@@ -295,10 +300,11 @@ export default function HeroComponent({ darkMode = false }) {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPaused]);
+  }, [isPaused, isReady]);
 
   // Typewriter effect on third slide (index 2)
   useEffect(() => {
+    if (!isReady) return;
     if (currentSlide === 2) {
       setTypewriterText('');
       let index = 0;
@@ -320,7 +326,7 @@ export default function HeroComponent({ darkMode = false }) {
         clearInterval(cursorInterval);
       };
     }
-  }, [currentSlide]);
+  }, [currentSlide, isReady]);
 
   const handlePrev = () => {
     setCurrentSlide((prev) => (prev - 1 + slidesData.length) % slidesData.length);
@@ -449,6 +455,7 @@ export default function HeroComponent({ darkMode = false }) {
                               typewriterText,
                               cursorVisible,
                               isActive,
+                              isReady,
                               darkMode
                             })}
                           </div>
@@ -478,17 +485,21 @@ export default function HeroComponent({ darkMode = false }) {
                 </AnimatePresence>
 
                 {/* Dot indicators */}
-                <div className="flex items-center space-x-2 mt-3">
+                <div className="flex items-center space-x-1 mt-3">
                   {slidesData.map((s, idx) => (
                     <button
                       key={s.id}
                       onClick={() => setCurrentSlide(idx)}
-                      className={`h-2 rounded-full transition-all duration-300 ${currentSlide === idx
-                          ? 'w-6 bg-[#7C3AED] dark:bg-[#DDD6FE]'
-                          : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
-                        }`}
+                      className="p-2 flex items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-purple-400"
                       aria-label={`Jump to slide ${idx + 1}`}
-                    />
+                    >
+                      <span
+                        className={`block h-2 rounded-full transition-all duration-300 ${currentSlide === idx
+                            ? 'w-6 bg-[#7C3AED] dark:bg-[#DDD6FE]'
+                            : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                          }`}
+                      />
+                    </button>
                   ))}
                 </div>
               </div>

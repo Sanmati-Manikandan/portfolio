@@ -2,17 +2,80 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/logo.png" />
+    <link rel="icon" type="image/png" href="/src/assets/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Personal Portfolio of Sanmati Mohan Kumar - Senior Frontend Developer, Designer & Coder specializing in React, Angular, Flutter and Cloud technologies." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio-iota-orcin-uk6u7q5ehu.vercel.app/" />
+    <meta property="og:title" content="Sanmati Mohan Kumar | Developer • Designer • Coder" />
+    <meta property="og:description" content="Frontend & Mobile Software Engineer specializing in Angular, React.js, Flutter, Node.js, Firebase, and Cloud Data Engineering." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sanmati Mohan Kumar | Developer • Designer • Coder" />
+    <meta name="twitter:description" content="Explore featured enterprise projects, technical skills, and engineering case studies by Sanmati Mohan Kumar." />
     <title>Sanmati Mohan Kumar | Developer • Designer • Coder</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem('portfolio-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <style>
+      #app-preloader {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #e7e6fc;
+        color: #4c1d95;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .dark #app-preloader {
+        background: #0a1636;
+        color: #ddd6fe;
+      }
+      .preloader-ring {
+        width: 48px;
+        height: 48px;
+        border-radius: 9999px;
+        border: 3.5px solid rgba(124, 58, 237, 0.2);
+        border-top-color: #7c3aed;
+        border-right-color: #38bdf8;
+        animation: preloaderSpin 0.85s linear infinite;
+      }
+      .dark .preloader-ring {
+        border-color: rgba(186, 230, 253, 0.16);
+        border-top-color: #ddd6fe;
+        border-right-color: #38bdf8;
+      }
+      .preloader-text {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      @keyframes preloaderSpin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    </noscript>
   </head>
   <body class="bg-[#e7e6fc] dark:bg-[#0e1118] text-[#1e212d] dark:text-[#f1f5f9] transition-colors duration-300 font-sans antialiased selection:bg-[#DDD6FE] selection:text-[#4c1d95] dark:selection:bg-[#4c1d95] dark:selection:text-[#DDD6FE]">
-    <div id="root"></div>
+    <div id="root">
+      <div id="app-preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
+        <div class="preloader-ring"></div>
+        <span class="preloader-text">Loading Portfolio...</span>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

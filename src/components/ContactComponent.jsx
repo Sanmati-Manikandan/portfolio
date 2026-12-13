@@ -20,7 +20,9 @@ import {
   Quote,
   Code,
   Link2,
-  RemoveFormatting
+  RemoveFormatting,
+  Copy,
+  Check
 } from 'lucide-react';
 import { FaLinkedin, FaGithub } from 'react-icons/fa6';
 import SectionEmptySpaceOrigami from './OrigamiBackground';
@@ -41,7 +43,20 @@ export default function ContactComponent() {
   const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
   const [statusMessage, setStatusMessage] = useState('');
   const [activeFormats, setActiveFormats] = useState({});
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const editorRef = useRef(null);
+
+  const handleCopyEmail = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText('sanmati1097@gmail.com');
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   // Validation helpers
   const isEmailValid = (email) => {
@@ -235,7 +250,27 @@ export default function ContactComponent() {
                   </span>
                 </div>
               </div>
-              <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#7C3AED] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-2" />
+              <div className="flex items-center space-x-2 shrink-0 ml-2">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#DDD6FE]/60 hover:bg-[#DDD6FE] dark:bg-purple-900/50 dark:hover:bg-purple-800/70 text-[#4c1d95] dark:text-[#DDD6FE] transition-colors"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span>Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+                <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#7C3AED] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              </div>
             </motion.a>
 
             {/* Card 2: LinkedIn */}
@@ -522,6 +557,7 @@ export default function ContactComponent() {
                         ref={editorRef}
                         contentEditable
                         role="textbox"
+                        aria-label="Message"
                         aria-multiline="true"
                         aria-required="true"
                         suppressContentEditableWarning

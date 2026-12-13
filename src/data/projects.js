@@ -33,8 +33,9 @@ export const featuredProjects = [
     previewGradient: 'from-purple-100 via-indigo-50 to-blue-100 dark:from-purple-950/40 dark:via-indigo-950/30 dark:to-slate-900',
     description: 'A personal developer portfolio showcasing technical projects, skills matrix, and professional experience through a modern, interactive interface.',
     caseStudy: 'Designed to reflect a modern engineering brand, this project focuses on performance, fluid component transitions, and responsive layout styling. Using React.js and component-driven architecture, the site highlights professional milestones while maintaining rapid load times and clean, accessible code.',
-    link: '#home',
-    linkLabel: 'Portfolio URL',
+    link: 'https://portfolio-iota-orcin-uk6u7q5ehu.vercel.app/',
+    demoUrl: 'https://portfolio-iota-orcin-uk6u7q5ehu.vercel.app/',
+    linkLabel: 'Live Site',
     isDemoAvailable: false,
     isPublicSelf: true,
     systemType: 'Personal Portfolio Spec'

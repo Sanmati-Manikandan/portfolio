@@ -92,6 +92,8 @@ export default function ExperienceComponent() {
                           <img
                             src={crescoworksLogo}
                             alt={`${exp.company} Logo`}
+                            width="48"
+                            height="48"
                             className="w-full h-full object-contain"
                             loading="lazy"
                           />

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Compass, ShieldCheck, TrendingUp, CheckCircle, Award } from 'lucide-react';
-import profileImg from '../assets/profile.png';
+import profileImg from '../assets/profile.webp';
 import SectionEmptySpaceOrigami from './OrigamiBackground';
 
 const philosophies = [
@@ -104,6 +104,8 @@ export default function AboutComponent() {
                   <img
                     src={profileImg}
                     alt="Sanmati Mohan Kumar Profile"
+                    width="384"
+                    height="494"
                     className="w-72 sm:w-80 md:w-96 h-auto rounded-3xl object-cover shadow-xs dark:shadow-[0_4px_14px_-4px_rgba(56,189,248,0.2)]"
                     loading="lazy"
                   />

@@ -91,6 +91,8 @@ export default function AcademicsComponent() {
                         <img
                           src={logoSrc}
                           alt={`${degree.college} Logo`}
+                          width="64"
+                          height="64"
                           className="w-full h-full object-contain"
                           loading="lazy"
                         />
@@ -189,6 +191,8 @@ export default function AcademicsComponent() {
                         <img
                           src={logoSrc}
                           alt={`${course.institute} Logo`}
+                          width="64"
+                          height="64"
                           className="w-full h-full object-contain"
                           loading="lazy"
                         />
