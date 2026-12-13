@@ -2,6 +2,7 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import HeaderComponent from './components/HeaderComponent';
 import HeroComponent from './components/HeroComponent';
 import PageLoader from './components/PageLoader';
+import { initAnalytics } from './utils/analytics';
 
 const AboutComponent = lazy(() => import('./components/AboutComponent'));
 const ProjectsComponent = lazy(() => import('./components/ProjectsComponent'));
@@ -29,6 +30,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    initAnalytics();
     const timer = setTimeout(() => setIsLoading(false), 3000);
     return () => clearTimeout(timer);
   }, []);

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Sun, Moon, Menu, X, Sparkles, Share2, Check } from 'lucide-react';
 import logoImg from '../assets/logo.png';
+import { trackEvent } from '../utils/analytics';
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -23,6 +24,7 @@ export default function HeaderComponent({ darkMode, toggleTheme }) {
 
   const handleShare = async () => {
     const shareUrl = window.location.href;
+    trackEvent('share_portfolio', { url: shareUrl });
     try {
       if (navigator.share) {
         await navigator.share({
@@ -171,7 +173,10 @@ export default function HeaderComponent({ darkMode, toggleTheme }) {
 
             {/* Theme Switcher Button */}
             <button
-              onClick={toggleTheme}
+              onClick={() => {
+                trackEvent('theme_toggle', { to: darkMode ? 'light' : 'dark' });
+                toggleTheme();
+              }}
               aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
               className="p-2.5 rounded-2xl bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-amber-300 border border-white/70 dark:border-slate-800 hover:scale-105 active:scale-95 transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-purple-400"
             >

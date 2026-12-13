@@ -1,10 +1,18 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import App from '../../src/App';
 
 vi.mock('../../src/components/PageLoader', () => ({
   default: ({ isLoading }) => (isLoading ? <div data-testid="mock-loader" /> : null),
 }));
+
+beforeAll(async () => {
+  await Promise.all([
+    import('../../src/components/ProjectsComponent'),
+    import('../../src/components/CaseStudyModal'),
+    import('../../src/components/ContactComponent'),
+  ]);
+}, 20000);
 
 describe('Functional Tests — End-to-End Portfolio User Flows', () => {
   beforeEach(() => {

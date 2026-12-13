@@ -10,6 +10,7 @@ import CaseStudyModal from '../../src/components/CaseStudyModal';
 import GoToTopButton from '../../src/components/GoToTopButton';
 import FooterComponent from '../../src/components/FooterComponent';
 import PageLoader from '../../src/components/PageLoader';
+import { trackEvent } from '../../src/utils/analytics';
 
 describe('Unit Tests — Domain Data Schemas', () => {
   it('validates featuredProjects and academicProjects structure and unique IDs', () => {
@@ -120,5 +121,17 @@ describe('Unit Tests — Core UI Components', () => {
     expect(screen.getByText('SANMATI MOHAN KUMAR')).toBeInTheDocument();
 
     rerender(<PageLoader isLoading={false} />);
+  });
+
+  it('trackEvent sends GA4 event when window.gtag is defined and no-ops safely otherwise', () => {
+    delete window.gtag;
+    expect(() => trackEvent('resume_view')).not.toThrow();
+
+    window.gtag = vi.fn();
+    trackEvent('case_study_open', { project_id: 'portfolio-app' });
+    expect(window.gtag).toHaveBeenCalledWith('event', 'case_study_open', {
+      project_id: 'portfolio-app',
+    });
+    delete window.gtag;
   });
 });

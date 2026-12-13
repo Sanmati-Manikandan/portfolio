@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { FaLinkedin, FaGithub } from 'react-icons/fa6';
 import SectionEmptySpaceOrigami from './OrigamiBackground';
+import { trackEvent } from '../utils/analytics';
 
 export default function ContactComponent() {
   const [formData, setFormData] = useState({
@@ -51,6 +52,7 @@ export default function ContactComponent() {
     e.stopPropagation();
     try {
       await navigator.clipboard.writeText('sanmati1097@gmail.com');
+      trackEvent('copy_email');
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
@@ -169,6 +171,7 @@ export default function ContactComponent() {
       }
 
       setStatus('success');
+      trackEvent('contact_submit');
       setStatusMessage('Message sent successfully!');
       setFormData({ name: '', email: '', message: '' });
       setTouched({ name: false, email: false, message: false });
@@ -348,6 +351,7 @@ export default function ContactComponent() {
                   href="/Sanmati_Mohan_Kumar_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('resume_view')}
                   className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-2xl bg-white/90 hover:bg-white dark:bg-slate-900/90 dark:hover:bg-slate-900 text-purple-950 dark:text-purple-200 text-xs font-bold border border-purple-300/60 dark:border-slate-700 transition-all shadow-2xs"
                 >
                   <Eye className="w-3.5 h-3.5" />
@@ -356,6 +360,7 @@ export default function ContactComponent() {
                 <a
                   href="/Sanmati_Mohan_Kumar_Resume.pdf"
                   download="Sanmati_Mohan_Kumar_Resume.pdf"
+                  onClick={() => trackEvent('resume_download')}
                   className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] hover:opacity-95 text-white text-xs font-bold shadow-xs transition-all"
                 >
                   <Download className="w-3.5 h-3.5" />

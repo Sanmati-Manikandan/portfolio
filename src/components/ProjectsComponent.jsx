@@ -5,6 +5,7 @@ import { SiReact, SiAngular, SiFlutter, SiAndroid, SiDotnet } from 'react-icons/
 import { featuredProjects, academicProjects } from '../data/projects';
 import CaseStudyModal from './CaseStudyModal';
 import SectionEmptySpaceOrigami from './OrigamiBackground';
+import { trackEvent } from '../utils/analytics';
 
 export default function ProjectsComponent({ darkMode = false }) {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -21,6 +22,7 @@ export default function ProjectsComponent({ darkMode = false }) {
         });
 
   const openCaseStudy = (proj) => {
+    trackEvent('case_study_open', { project_id: proj.id, project_title: proj.title });
     setSelectedProject(proj);
     setIsModalOpen(true);
   };
